@@ -1,0 +1,34 @@
+/*
+Theme Name: Nexora Gaming
+Theme URI: http://localhost/delacuadra_gamingshop/
+Author: Nexora Gaming
+Author URI: http://localhost/delacuadra_gamingshop/
+Description: A dark, futuristic gaming accessories e-commerce theme for WooCommerce, converted from the HexaShop HTML/CSS template into a full WordPress theme with Custom Post Types and ACF-powered content.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: nexora-gaming
+Tags: e-commerce, dark, gaming, woocommerce, custom-colors, responsive-layout
+WC requires at least: 8.0
+WC tested up to: 11.3
+*/
+
+/*
+ * The compiled stylesheet lives in assets/css/ and is enqueued from
+ * inc/enqueue-assets.php. This file only carries the theme header plus the
+ * base design tokens, so the palette can be inspected in one obvious place.
+ */
+
+:root {
+	--nx-bg: #0B0D12;
+	--nx-bg-2: #141821;
+	--nx-card: #1B202B;
+	--nx-accent: #A3FF12;
+	--nx-accent-2: #8B5CF6;
+	--nx-text: #FFFFFF;
+	--nx-text-2: #A1A1AA;
+	--nx-border: #292F3B;
+}

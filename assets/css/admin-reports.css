@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Nexora Gaming — admin reports screen
+   Scoped to .nx-reports so it never leaks into other wp-admin pages.
+   ========================================================================== */
+
+.nx-reports {
+	--nx-bg: #0B0D12;
+	--nx-card: #1B202B;
+	--nx-card-hover: #212736;
+	--nx-accent: #A3FF12;
+	--nx-accent-2: #8B5CF6;
+	--nx-text-2: #A1A1AA;
+	--nx-border: #292F3B;
+	--nx-danger: #FF4D5E;
+
+	max-width: 1360px;
+	margin-right: 20px;
+	color: #E4E4E7;
+}
+
+.nx-reports * { box-sizing: border-box; }
+
+/* --- Head ---------------------------------------------------------------- */
+.nx-reports__head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	flex-wrap: wrap;
+	margin: 18px 0 22px;
+}
+.nx-reports__head h1 {
+	color: #fff;
+	font-size: 26px;
+	font-weight: 700;
+	margin: 0 0 6px;
+	padding: 0;
+	letter-spacing: -.02em;
+	line-height: 1.2;
+}
+.nx-reports__sub { margin: 0; color: var(--nx-text-2); font-size: 13px; }
+
+.nx-reports__ranges { display: flex; gap: 8px; }
+.nx-range {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 16px;
+	border-radius: 999px;
+	border: 1px solid var(--nx-border);
+	background: var(--nx-card);
+	color: #D4D4D8;
+	font-size: 12.5px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: all .18s ease;
+}
+.nx-range:hover { border-color: var(--nx-accent); color: var(--nx-accent); background: rgba(163, 255, 18, .1); }
+.nx-range.is-active { background: var(--nx-accent); border-color: var(--nx-accent); color: #0B0D12; }
+
+/* --- KPI cards ----------------------------------------------------------- */
+.nx-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+	gap: 14px;
+	margin-bottom: 20px;
+}
+.nx-kpi {
+	background: var(--nx-card);
+	border: 1px solid var(--nx-border);
+	border-radius: 14px;
+	padding: 18px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	position: relative;
+	overflow: hidden;
+}
+.nx-kpi::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 2px;
+	background: linear-gradient(90deg, var(--nx-accent), transparent);
+}
+.nx-kpi__label {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--nx-text-2);
+}
+.nx-kpi__value {
+	font-size: 26px;
+	font-weight: 700;
+	color: #fff;
+	line-height: 1.15;
+	letter-spacing: -.02em;
+}
+.nx-kpi__value .woocommerce-Price-currencySymbol { font-size: .68em; opacity: .8; }
+.nx-kpi__delta { font-size: 11.5px; color: var(--nx-text-2); }
+.nx-kpi__delta.is-up { color: #8FE04A; }
+.nx-kpi__delta.is-down { color: var(--nx-danger); }
+.nx-kpi__delta.is-flat { color: var(--nx-text-2); }
+
+/* --- Panels -------------------------------------------------------------- */
+.nx-panel {
+	background: var(--nx-card);
+	border: 1px solid var(--nx-border);
+	border-radius: 14px;
+	padding: 20px 22px 22px;
+	margin-bottom: 20px;
+}
+.nx-panel__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+.nx-panel__head.is-sub {
+	margin-top: 26px;
+	padding-top: 18px;
+	border-top: 1px solid var(--nx-border);
+}
+.nx-panel__head h2 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	color: #fff;
+	letter-spacing: .01em;
+}
+.nx-panel__meta { font-size: 11.5px; color: var(--nx-text-2); }
+
+.nx-cols {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	gap: 20px;
+	align-items: start;
+}
+.nx-cols .nx-panel { margin-bottom: 0; }
+
+/* --- Chart --------------------------------------------------------------- */
+.nx-chart {
+	display: flex;
+	align-items: flex-end;
+	gap: 4px;
+	height: 190px;
+	padding-top: 6px;
+	border-bottom: 1px solid var(--nx-border);
+}
+.nx-chart__col {
+	flex: 1 1 0;
+	min-width: 2px;
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+	position: relative;
+}
+.nx-chart__bar {
+	display: block;
+	width: 100%;
+	min-height: 2px;
+	border-radius: 3px 3px 0 0;
+	background: linear-gradient(180deg, var(--nx-accent) 0%, rgba(163, 255, 18, .34) 100%);
+	transition: filter .18s ease;
+}
+.nx-chart__col:hover .nx-chart__bar { filter: brightness(1.25); }
+.nx-chart__axis {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 8px;
+	font-size: 11px;
+	color: var(--nx-text-2);
+}
+
+/* --- Tables -------------------------------------------------------------- */
+.nx-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12.5px;
+}
+.nx-table th {
+	text-align: left;
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--nx-text-2);
+	padding: 0 8px 9px;
+	border-bottom: 1px solid var(--nx-border);
+}
+.nx-table td {
+	padding: 10px 8px;
+	border-bottom: 1px solid rgba(41, 47, 59, .6);
+	color: #D4D4D8;
+	vertical-align: middle;
+}
+.nx-table tr:last-child td { border-bottom: 0; }
+.nx-table .is-num { text-align: right; white-space: nowrap; }
+.nx-table a {
+	color: #fff;
+	text-decoration: none;
+	font-weight: 500;
+}
+.nx-table a:hover { color: var(--nx-accent); }
+.nx-table__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+}
+.nx-table__link img {
+	width: 34px;
+	height: 34px;
+	border-radius: 7px;
+	object-fit: cover;
+	background: var(--nx-bg);
+	border: 1px solid var(--nx-border);
+	flex: none;
+}
+.nx-sku {
+	display: block;
+	font-size: 10.5px;
+	color: #71717A;
+	letter-spacing: .03em;
+	margin-top: 2px;
+}
+
+/* --- Status list --------------------------------------------------------- */
+.nx-statuslist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.nx-statuslist li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: 12.5px;
+}
+.nx-statuslist__label { min-width: 108px; color: #D4D4D8; }
+.nx-statuslist__bar {
+	flex: 1;
+	height: 6px;
+	border-radius: 3px;
+	background: rgba(41, 47, 59, .9);
+	overflow: hidden;
+	min-width: 40px;
+}
+.nx-statuslist__bar i {
+	display: block;
+	height: 100%;
+	border-radius: 3px;
+	background: linear-gradient(90deg, var(--nx-accent-2), var(--nx-accent));
+}
+.nx-statuslist__count {
+	min-width: 34px;
+	text-align: right;
+	font-weight: 600;
+	color: #fff;
+	font-variant-numeric: tabular-nums;
+}
+.nx-statuslist__total {
+	min-width: 82px;
+	text-align: right;
+	color: var(--nx-text-2);
+	font-variant-numeric: tabular-nums;
+}
+
+/* --- Tags ---------------------------------------------------------------- */
+.nx-tag {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: rgba(139, 92, 246, .16);
+	color: #C4B5FD;
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: .03em;
+	white-space: nowrap;
+}
+.nx-tag.is-warn { background: rgba(234, 179, 8, .16); color: #FDE047; }
+.nx-tag.is-bad { background: rgba(255, 77, 94, .16); color: #FCA5A5; }
+
+.nx-muted { color: var(--nx-text-2); font-size: 12.5px; margin: 4px 0 0; }
+
+/* --- Responsive ---------------------------------------------------------- */
+@media screen and (max-width: 782px) {
+	.nx-reports { margin-right: 10px; }
+	.nx-kpi__value { font-size: 22px; }
+	.nx-chart { height: 140px; }
+	.nx-statuslist__label { min-width: 84px; }
+	.nx-table th:nth-child(3),
+	.nx-table td:nth-child(3) { display: none; }
+}

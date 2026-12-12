@@ -1,0 +1,472 @@
+/* ==========================================================================
+   Nexora Gaming — base layer
+   Design tokens, resets, typography, buttons, forms, shared components.
+   ========================================================================== */
+
+/* --- Self-hosted typography --------------------------------------------- */
+@font-face {
+	font-family: 'Inter';
+	src: url('../fonts/inter-var.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Poppins';
+	src: url('../fonts/poppins-500.woff2') format('woff2');
+	font-weight: 500;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Poppins';
+	src: url('../fonts/poppins-600.woff2') format('woff2');
+	font-weight: 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Poppins';
+	src: url('../fonts/poppins-700.woff2') format('woff2');
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Poppins';
+	src: url('../fonts/poppins-800.woff2') format('woff2');
+	font-weight: 800;
+	font-display: swap;
+}
+
+:root {
+	--nx-bg: #0B0D12;
+	--nx-bg-2: #141821;
+	--nx-card: #1B202B;
+	--nx-card-hover: #212736;
+	--nx-accent: #A3FF12;
+	--nx-accent-dim: rgba(163, 255, 18, .12);
+	--nx-accent-2: #8B5CF6;
+	--nx-accent-2-dim: rgba(139, 92, 246, .14);
+	--nx-text: #FFFFFF;
+	--nx-text-2: #A1A1AA;
+	--nx-text-3: #6B7280;
+	--nx-border: #292F3B;
+	--nx-border-2: #343C4B;
+	--nx-danger: #FF4D5E;
+	--nx-success: #A3FF12;
+
+	--nx-radius-sm: 8px;
+	--nx-radius: 14px;
+	--nx-radius-lg: 22px;
+	--nx-radius-pill: 999px;
+
+	--nx-gap: 28px;
+	--nx-container: 1280px;
+	--nx-header-h: 84px;
+
+	--nx-shadow: 0 18px 40px -20px rgba(0, 0, 0, .9);
+	--nx-glow: 0 0 0 1px rgba(163, 255, 18, .35), 0 8px 32px -10px rgba(163, 255, 18, .35);
+	--nx-ease: cubic-bezier(.22, .61, .36, 1);
+
+	--nx-font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+	--nx-font-head: 'Poppins', 'Inter', sans-serif;
+}
+
+/* --- Reset --------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--nx-bg);
+	color: var(--nx-text);
+	font-family: var(--nx-font);
+	font-size: 16px;
+	line-height: 1.65;
+	font-feature-settings: 'cv02', 'cv03', 'cv04';
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+
+/* Ambient neon wash behind everything. Fixed so it never scrolls a seam. */
+body.nx-body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+	background:
+		radial-gradient(900px 520px at 82% -10%, rgba(139, 92, 246, .18), transparent 62%),
+		radial-gradient(760px 460px at 6% 8%, rgba(163, 255, 18, .09), transparent 60%);
+}
+
+img,
+svg,
+video { max-width: 100%; height: auto; display: block; }
+
+a {
+	color: inherit;
+	text-decoration: none;
+	transition: color .2s var(--nx-ease), border-color .2s var(--nx-ease), background-color .2s var(--nx-ease), opacity .2s var(--nx-ease);
+}
+a:hover { color: var(--nx-accent); }
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--nx-font-head);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -.02em;
+	margin: 0 0 .5em;
+	color: var(--nx-text);
+}
+
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.9rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 700; }
+h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+h4 { font-size: 1.05rem; }
+
+p { margin: 0 0 1rem; }
+
+ul, ol { margin: 0; padding: 0; }
+li { list-style: none; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+::selection { background: var(--nx-accent); color: #0B0D12; }
+
+/* --- Layout -------------------------------------------------------------- */
+.nx-container {
+	width: 100%;
+	max-width: var(--nx-container);
+	margin-inline: auto;
+	padding-inline: 24px;
+	position: relative;
+	z-index: 1;
+}
+
+.nx-section { padding-block: clamp(56px, 7vw, 96px); position: relative; }
+.nx-section--alt { background: var(--nx-bg-2); }
+
+.nx-main { position: relative; z-index: 1; }
+
+.nx-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--nx-font-head);
+	font-size: .74rem;
+	font-weight: 600;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+	color: var(--nx-accent);
+	margin-bottom: 14px;
+}
+.nx-eyebrow::before {
+	content: '';
+	width: 26px;
+	height: 2px;
+	background: var(--nx-accent);
+	border-radius: 2px;
+}
+
+.nx-section-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: clamp(28px, 4vw, 44px);
+	flex-wrap: wrap;
+}
+.nx-section-head h2 { margin-bottom: 6px; }
+.nx-section-head p { color: var(--nx-text-2); margin: 0; max-width: 60ch; }
+
+/* --- Buttons ------------------------------------------------------------- */
+.nx-btn,
+.nx-btn:visited {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 14px 28px;
+	border-radius: var(--nx-radius-pill);
+	border: 1px solid transparent;
+	font-family: var(--nx-font-head);
+	font-size: .9rem;
+	font-weight: 600;
+	letter-spacing: .02em;
+	background: var(--nx-card);
+	color: var(--nx-text);
+	transition: transform .18s var(--nx-ease), background .2s var(--nx-ease), color .2s var(--nx-ease), box-shadow .25s var(--nx-ease), border-color .2s var(--nx-ease);
+	white-space: nowrap;
+	line-height: 1;
+}
+.nx-btn:hover { transform: translateY(-2px); color: var(--nx-text); }
+
+.nx-btn--accent,
+.nx-btn--accent:visited {
+	background: var(--nx-accent);
+	color: #0B0D12;
+	box-shadow: 0 8px 28px -12px rgba(163, 255, 18, .8);
+}
+.nx-btn--accent:hover {
+	background: #b6ff45;
+	color: #0B0D12;
+	box-shadow: 0 12px 36px -10px rgba(163, 255, 18, .85);
+}
+
+.nx-btn--violet,
+.nx-btn--violet:visited {
+	background: var(--nx-accent-2);
+	color: #fff;
+	box-shadow: 0 8px 28px -14px rgba(139, 92, 246, .9);
+}
+.nx-btn--violet:hover { background: #9d74ff; color: #fff; }
+
+.nx-btn--ghost,
+.nx-btn--ghost:visited {
+	background: transparent;
+	border-color: var(--nx-border-2);
+	color: var(--nx-text);
+}
+.nx-btn--ghost:hover {
+	border-color: var(--nx-accent);
+	color: var(--nx-accent);
+	background: var(--nx-accent-dim);
+}
+
+.nx-btn--sm { padding: 10px 20px; font-size: .82rem; }
+.nx-btn--block { width: 100%; }
+
+.nx-btn[disabled],
+.nx-btn.disabled {
+	opacity: .45;
+	pointer-events: none;
+}
+
+/* Text link with an arrow that slides. */
+.nx-link-arrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--nx-font-head);
+	font-weight: 600;
+	font-size: .88rem;
+	color: var(--nx-accent);
+}
+.nx-link-arrow svg { transition: transform .22s var(--nx-ease); }
+.nx-link-arrow:hover svg { transform: translateX(5px); }
+
+/* --- Forms --------------------------------------------------------------- */
+.nx-field { margin-bottom: 18px; }
+.nx-field label,
+.nx-label {
+	display: block;
+	font-size: .8rem;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--nx-text-2);
+	margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="url"],
+select,
+textarea {
+	width: 100%;
+	background: #10141C;
+	border: 1px solid var(--nx-border);
+	border-radius: var(--nx-radius-sm);
+	color: var(--nx-text);
+	padding: 13px 16px;
+	font-size: .94rem;
+	transition: border-color .2s var(--nx-ease), box-shadow .2s var(--nx-ease), background .2s var(--nx-ease);
+	appearance: none;
+}
+textarea { min-height: 130px; resize: vertical; }
+
+input:focus,
+select:focus,
+textarea:focus {
+	outline: none;
+	border-color: var(--nx-accent);
+	box-shadow: 0 0 0 3px var(--nx-accent-dim);
+	background: #0E1219;
+}
+
+input::placeholder,
+textarea::placeholder { color: var(--nx-text-3); }
+
+select {
+	background-image: linear-gradient(45deg, transparent 50%, var(--nx-text-2) 50%), linear-gradient(135deg, var(--nx-text-2) 50%, transparent 50%);
+	background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+	background-size: 6px 6px, 6px 6px;
+	background-repeat: no-repeat;
+	padding-right: 40px;
+}
+
+.nx-error {
+	color: var(--nx-danger);
+	font-size: .82rem;
+	margin-top: 6px;
+	display: none;
+}
+.nx-error.is-visible { display: block; }
+
+/* --- Badges and stars ---------------------------------------------------- */
+.nx-badge {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 11px;
+	border-radius: var(--nx-radius-pill);
+	font-family: var(--nx-font-head);
+	font-size: .68rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	line-height: 1.4;
+}
+.nx-badge--sale { background: var(--nx-accent); color: #0B0D12; }
+.nx-badge--new {
+	background: var(--nx-accent-2);
+	color: #fff;
+	left: auto;
+	right: 14px;
+}
+
+.nx-stars { display: inline-flex; gap: 2px; }
+.nx-star { color: #3B4353; display: inline-flex; }
+.nx-star.is-on { color: var(--nx-accent); }
+
+/* --- Pills / chips ------------------------------------------------------- */
+.nx-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 18px;
+	border-radius: var(--nx-radius-pill);
+	border: 1px solid var(--nx-border);
+	background: var(--nx-card);
+	color: var(--nx-text-2);
+	font-size: .84rem;
+	font-weight: 500;
+	transition: all .2s var(--nx-ease);
+}
+.nx-chip:hover {
+	border-color: var(--nx-accent);
+	color: var(--nx-accent);
+	background: var(--nx-accent-dim);
+}
+.nx-chip.is-active {
+	background: var(--nx-accent);
+	border-color: var(--nx-accent);
+	color: #0B0D12;
+	font-weight: 600;
+}
+
+/* --- Generic content card ------------------------------------------------ */
+.nx-panel {
+	background: var(--nx-card);
+	border: 1px solid var(--nx-border);
+	border-radius: var(--nx-radius-lg);
+	padding: clamp(22px, 3vw, 36px);
+}
+
+/* --- Pagination ---------------------------------------------------------- */
+.nx-pagination,
+.woocommerce-pagination { margin-top: 48px; }
+.nx-pagination ul,
+.woocommerce-pagination ul {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	flex-wrap: wrap;
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+.nx-pagination ul li,
+.woocommerce-pagination ul li { border: 0; }
+.nx-pagination ul li a,
+.nx-pagination ul li span,
+.woocommerce-pagination ul li a,
+.woocommerce-pagination ul li span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	height: 44px;
+	padding: 0 12px;
+	border-radius: var(--nx-radius-sm);
+	background: var(--nx-card);
+	border: 1px solid var(--nx-border);
+	color: var(--nx-text-2);
+	font-weight: 600;
+	font-size: .9rem;
+}
+.nx-pagination ul li a:hover,
+.woocommerce-pagination ul li a:hover {
+	border-color: var(--nx-accent);
+	color: var(--nx-accent);
+}
+.nx-pagination ul li span.current,
+.woocommerce-pagination ul li span.current {
+	background: var(--nx-accent);
+	border-color: var(--nx-accent);
+	color: #0B0D12;
+}
+
+/* --- Notices ------------------------------------------------------------- */
+.nx-notice {
+	padding: 14px 18px;
+	border-radius: var(--nx-radius-sm);
+	border: 1px solid var(--nx-border);
+	background: var(--nx-card);
+	font-size: .9rem;
+	margin-bottom: 20px;
+}
+.nx-notice--success { border-color: rgba(163, 255, 18, .4); background: var(--nx-accent-dim); color: #D8FF9A; }
+.nx-notice--error { border-color: rgba(255, 77, 94, .4); background: rgba(255, 77, 94, .1); color: #FFB3BB; }
+
+/* --- Utility ------------------------------------------------------------- */
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	width: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	word-wrap: normal !important;
+}
+.nx-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* --- Reveal on scroll ---------------------------------------------------- */
+.nx-reveal {
+	opacity: 0;
+	transform: translateY(22px);
+	transition: opacity .6s var(--nx-ease), transform .6s var(--nx-ease);
+}
+.nx-reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.nx-reveal { opacity: 1; transform: none; transition: none; }
+	* { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
